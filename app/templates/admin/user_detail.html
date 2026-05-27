@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block title %}User Detail — {{ user.username }}{% endblock %}
+{% block content %}
+<h2>User Detail: {{ user.username }}</h2>
+<a href="{{ url_for('admin.manage_users') }}" class="btn btn-sm btn-outline-secondary mb-3">← Back to Users</a>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Account Information</div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>ID</th>
+                        <td>{{ user.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Username</th>
+                        <td>{{ user.username }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>Role</th>
+                        <td><span class="badge bg-primary">{{ user.role }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            {% if user.is_active %}
+                            <span class="badge bg-success">Active</span>
+                            {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Admin</th>
+                        <td>{{ 'Yes' if user.is_admin else 'No' }}</td>
+                    </tr>
+                    <tr>
+                        <th>MFA Enabled</th>
+                        <td>{{ 'Yes' if user.mfa_secret else 'No' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Created At</th>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at else 'N/A' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Last Login</th>
+                        <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else 'Never' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">Activity Summary</div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>QKD Sessions</th>
+                        <td>{{ sessions|length }}</td>
+                    </tr>
+                    <tr>
+                        <th>Messages Sent</th>
+                        <td>{{ sent_messages|length }}</td>
+                    </tr>
+                    <tr>
+                        <th>Messages Received</th>
+                        <td>{{ received_messages|length }}</td>
+                    </tr>
+                    <tr>
+                        <th>Security Events</th>
+                        <td>{{ logs|length }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QKD Sessions -->
+<div class="card mb-3">
+    <div class="card-header">QKD Sessions</div>
+    <div class="card-body">
+        {% if sessions %}
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Error Rate</th>
+                    <th>Success</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>{{ "%.4f"|format(s.error_rate) }}</td>
+                    <td>{% if s.success %}✅{% else %}❌{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No QKD sessions.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Messages Sent -->
+<div class="card mb-3">
+    <div class="card-header">Messages Sent</div>
+    <div class="card-body">
+        {% if sent_messages %}
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Recipient</th>
+                    <th>Ciphertext (Encrypted)</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in sent_messages %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.recipient.username }}</td>
+                    <td class="text-muted"><small><code>{{ m.ciphertext[:30] }}...</code></small></td>
+                    <td>{{ m.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No messages sent.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Messages Received -->
+<div class="card mb-3">
+    <div class="card-header">Messages Received</div>
+    <div class="card-body">
+        {% if received_messages %}
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sender</th>
+                    <th>Ciphertext (Encrypted)</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in received_messages %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.sender.username }}</td>
+                    <td class="text-muted"><small><code>{{ m.ciphertext[:30] }}...</code></small></td>
+                    <td>{{ m.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No messages received.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Security Logs -->
+<div class="card mb-3">
+    <div class="card-header">Security Logs</div>
+    <div class="card-body">
+        {% if logs %}
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Description</th>
+                    <th>IP</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.event_type }}</td>
+                    <td>{{ log.description }}</td>
+                    <td>{{ log.ip_address }}</td>
+                    <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No security events.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="mt-3">
+    <a href="{{ url_for('admin.toggle_user', user_id=user.id) }}" class="btn btn-warning">Toggle Active Status</a>
+    {% if not user.is_admin %}
+    <a href="{{ url_for('admin.delete_user', user_id=user.id) }}" class="btn btn-danger"
+        onclick="return confirm('Are you sure you want to delete this user?')">Delete User</a>
+    {% endif %}
+</div>
+{% endblock %}

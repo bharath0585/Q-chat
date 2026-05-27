@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Send Secure Message{% endblock %}
+{% block content %}
+<h2>Send Encrypted Message</h2>
+<p>You must have an active QKD session (key in memory) to send a message.</p>
+<form method="POST">
+    <div class="mb-3">
+        <label for="recipient" class="form-label">Recipient</label>
+        <select class="form-select" id="recipient" name="recipient" required>
+            <option value="">Choose...</option>
+            {% for user in users %}
+                <option value="{{ user.username }}">{{ user.username }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Encrypt & Send</button>
+</form>
+{% endblock %}

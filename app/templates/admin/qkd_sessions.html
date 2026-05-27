@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}QKD Sessions{% endblock %}
+{% block content %}
+<h2>All QKD Sessions</h2>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Timestamp</th>
+            <th>Error Rate</th>
+            <th>Success</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.user.username }}</td>
+            <td>{{ s.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ "%.4f"|format(s.error_rate) }}</td>
+            <td>{% if s.success %}✅{% else %}❌{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

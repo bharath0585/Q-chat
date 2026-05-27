@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Upload Encrypted File{% endblock %}
+{% block content %}
+<h2>Upload and Encrypt File</h2>
+<form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="recipient" class="form-label">Recipient</label>
+        <select class="form-select" id="recipient" name="recipient" required>
+            <option value="">Choose...</option>
+            {% for user in users %}
+                <option value="{{ user.username }}">{{ user.username }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="file" class="form-label">File (max 10MB)</label>
+        <input class="form-control" type="file" id="file" name="file" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Encrypt & Upload</button>
+</form>
+{% endblock %}

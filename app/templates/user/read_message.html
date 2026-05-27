@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Read Message{% endblock %}
+{% block content %}
+<h2>Message from {{ message.sender.username }}</h2>
+<p><strong>Sent:</strong> {{ message.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+<div class="card mb-3">
+    <div class="card-header bg-success text-white">🔒 Decrypted Message</div>
+    <div class="card-body">
+        <pre class="mb-0">{{ plaintext }}</pre>
+    </div>
+</div>
+
+<div class="card bg-light border-secondary">
+    <div class="card-header border-secondary">🛠️ Security Inspection (Quantum-Safe Proof)</div>
+    <div class="card-body small text-muted">
+        <p class="mb-1"><strong>Ciphertext (Base64):</strong> <code class="text-break">{{ message.ciphertext }}</code>
+        </p>
+        <p class="mb-1"><strong>Nonce:</strong> <code>{{ message.nonce }}</code></p>
+        <p class="mb-1"><strong>Auth Tag:</strong> <code>{{ message.tag }}</code></p>
+        <p class="mb-0"><strong>Protocol:</strong> BBSY QKD + AES-256-GCM</p>
+    </div>
+</div>
+<a href="{{ url_for('user.inbox') }}" class="btn btn-secondary mt-3">Back to Inbox</a>
+{% endblock %}

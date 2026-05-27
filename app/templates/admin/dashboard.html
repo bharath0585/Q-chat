@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Users</h5>
+                <p class="card-text display-6">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Messages</h5>
+                <p class="card-text display-6">{{ total_messages }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Files</h5>
+                <p class="card-text display-6">{{ total_files }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">QKD Success Rate</h5>
+                <p class="card-text display-6">{{ "%.1f"|format(success_rate) }}%</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <canvas id="errorChart" width="400" height="200"></canvas>
+    </div>
+    <div class="col-md-4">
+        <h5>Recent Security Logs</h5>
+        <ul class="list-group">
+            {% for log in recent_logs %}
+                <li class="list-group-item list-group-item-{{ 'danger' if log.event_type == 'qkd_abort' else 'warning' }}">
+                    {{ log.timestamp.strftime('%H:%M') }} - {{ log.event_type }}
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('admin.security_logs') }}" class="btn btn-sm btn-outline-primary mt-2">View All Logs</a>
+    </div>
+</div>
+
+<div id="alerts" class="mt-4"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pass data from Flask
+    const dates = {{ dates|tojson }};
+    const errors = {{ errors|tojson }};
+    if (dates.length > 0) {
+        const ctx = document.getElementById('errorChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'Error Rate per Session',
+                    data: errors,
+                    borderColor: 'red',
+                    backgroundColor: 'rgba(255,0,0,0.1)'
+                }]
+            }
+        });
+    }
+
+    // Fetch intrusion alerts
+    fetch('/admin/intrusion_alerts')
+        .then(response => response.json())
+        .then(data => {
+            const alertsDiv = document.getElementById('alerts');
+            if (data.alerts.length > 0) {
+                let html = '<h5>Alerts</h5><ul class="list-group">';
+                data.alerts.forEach(alert => {
+                    html += '<li class="list-group-item list-group-item-danger">' + alert + '</li>';
+                });
+                html += '</ul>';
+                alertsDiv.innerHTML = html;
+            }
+        });
+</script>
+{% endblock %}

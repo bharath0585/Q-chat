@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Home - QKD Secure Messenger{% endblock %}
+{% block content %}
+<div class="jumbotron text-center">
+    <h1 class="display-4">QKD-Based Secure Messaging System</h1>
+    <p class="lead">A Quantum Key Distribution based secure messaging framework using the BBSY
+        (Bennett–Brassard–Simmons–Yuen) protocol for unbreakable communication security.</p>
+    <hr class="my-4">
+    <p>Register or login to start sending quantum-safe messages with end-to-end encryption.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}" role="button">Get Started</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.login') }}" role="button">Login</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>🔐 BBSY Quantum Key Distribution</h3>
+        <p>The BBSY protocol leverages quantum mechanics — superposition and photon polarization — to securely share
+            cryptographic keys. Any eavesdropping attempt is instantly detected.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>⚡ AES-256-GCM Encryption</h3>
+        <p>Messages and files are encrypted with AES-256-GCM, ensuring confidentiality and integrity. Quantum-generated
+            keys make this hybrid encryption future-proof.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>🛡️ Eavesdropping Detection</h3>
+        <p>Any unauthorized attempt to intercept qubits immediately alters their quantum state, alerting communicating
+            parties — security guaranteed by the laws of physics.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <h3>🔬 Quantum-Level Security</h3>
+        <p>Unlike classical encryption (RSA, ECC) vulnerable to quantum attacks like Shor's algorithm, BBSY QKD is
+            theoretically unhackable under quantum mechanics.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>🔄 Perfect Forward Secrecy</h3>
+        <p>Session keys are destroyed after use. Past communications remain secure even if a future key is compromised.
+        </p>
+    </div>
+    <div class="col-md-4">
+        <h3>🏛️ Enterprise Ready</h3>
+        <p>Designed for sensitive communication in defense, banking, and government sectors with end-to-end encryption,
+            authentication, and integrity validation.</p>
+    </div>
+</div>
+{% endblock %}

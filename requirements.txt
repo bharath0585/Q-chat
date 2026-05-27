@@ -1,0 +1,21 @@
+python -m pip install alembic==1.18.3
+python -m pip install blinker==1.9.0
+python -m pip install click==8.3.1
+python -m pip install Flask==2.3.3
+python -m python -m pip install Flask-Limiter==4.1.1
+python -m pip install Flask-Login==0.6.2
+python -m pip install Flask-Mail==0.10.0
+python -m pip install Flask-Migrate==4.0.5
+python -m pip install Flask-SQLAlchemy==3.0.5
+python -m pip install Flask-WTF==1.1.1
+python -m pip install itsdangerous==2.2.0
+python -m pip install Jinja2==3.1.6
+python -m pip install limits==5.8.0
+python -m pip install numpy==1.24.3
+python -m pip install ordered-set==4.1.0
+python -m pip install pycryptodome==3.23.0
+python -m pip install pyotp==2.9.0
+python -m pip install python-dotenv==1.0.0
+python -m pip install SQLAlchemy==2.0.46
+python -m pip install Werkzeug==2.3.8
+python -m pip install WTForms==3.0.1

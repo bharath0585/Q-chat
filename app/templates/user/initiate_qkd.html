@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Initiate QKD - BBSY Protocol{% endblock %}
+{% block content %}
+<h2>Initiate Quantum Key Distribution (BBSY Protocol)</h2>
+<p class="text-muted">The BBSY (Bennett–Brassard–Simmons–Yuen) protocol uses photon polarization to securely generate
+    shared cryptographic keys. Any eavesdropping attempt will be detected through Quantum Bit Error Rate (QBER)
+    analysis.</p>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">Protocol Parameters</h5>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="bit_length" class="form-label">Number of Qubits (Bit Length)</label>
+                <input type="number" class="form-control" id="bit_length" name="bit_length" value="256" min="64"
+                    max="1024">
+                <div class="form-text">Number of quantum bits to transmit. More bits = stronger key but slower exchange.
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="threshold" class="form-label">QBER Threshold</label>
+                <input type="number" step="0.01" class="form-control" id="threshold" name="threshold" value="0.11"
+                    min="0.01" max="0.5">
+                <div class="form-text">Maximum tolerable Quantum Bit Error Rate. If exceeded, eavesdropping is assumed
+                    and the protocol aborts.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Run BBSY QKD Protocol</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-3">
+    <div class="card-header">How BBSY Works</div>
+    <div class="card-body">
+        <ol>
+            <li><strong>Qubit Generation:</strong> Alice generates random qubits with random polarization bases</li>
+            <li><strong>Quantum Transmission:</strong> Qubits are transmitted over the quantum channel to Bob</li>
+            <li><strong>Measurement:</strong> Bob independently chooses measurement bases and measures each qubit</li>
+            <li><strong>Basis Comparison:</strong> Alice and Bob compare their bases over a classical channel</li>
+            <li><strong>Key Sifting:</strong> Only matching-basis measurements are kept for the raw key</li>
+            <li><strong>Error Estimation:</strong> A sample of bits is sacrificed to estimate QBER</li>
+            <li><strong>Eavesdrop Check:</strong> If QBER &gt; threshold, eavesdropping is detected → protocol aborts
+            </li>
+            <li><strong>Key Established:</strong> Remaining sifted bits become the shared secret key for AES-256
+                encryption</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

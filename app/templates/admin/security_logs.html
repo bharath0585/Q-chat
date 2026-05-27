@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Security Logs{% endblock %}
+{% block content %}
+<h2>Security Logs</h2>
+<a href="{{ url_for('admin.export_logs') }}" class="btn btn-success mb-3">Export as CSV</a>
+<table class="table table-sm table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Event Type</th>
+            <th>Description</th>
+            <th>IP</th>
+            <th>User</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.id }}</td>
+            <td>{{ log.event_type }}</td>
+            <td>{{ log.description }}</td>
+            <td>{{ log.ip_address }}</td>
+            <td>{{ log.user.username if log.user else 'N/A' }}</td>
+            <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
